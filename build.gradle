@@ -1,0 +1,78 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+group = 'es.mrdino'
+version = '0.1.0'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    withSourcesJar()
+    withJavadocJar()
+}
+
+sourceSets {
+    selfTest {
+        java.srcDir 'src/test/java'
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += output + compileClasspath
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+    dependsOn tasks.named('sacnSelfTest')
+    testClassesDirs = files()
+    classpath = files()
+}
+
+tasks.register('sacnSelfTest', JavaExec) {
+    group = 'verification'
+    description = 'Runs dependency-free sACN parser checks.'
+    classpath = sourceSets.selfTest.runtimeClasspath
+    mainClass = 'es.mrdino.sacn.SacnPacketParserTest'
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('sacnSelfTest')
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            artifactId = 'sacn-for-mc-java'
+
+            pom {
+                name = 'sacn-for-mc-java'
+                description = 'Dependency-free Java 17 sACN / ANSI E1.31 parser and UDP receiver for DMX data packets.'
+                url = 'https://github.com/YOUR_GITHUB_USERNAME/sacn-for-mc-java'
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://opensource.org/licenses/MIT'
+                    }
+                }
+                developers {
+                    developer {
+                        id = 'mrdino'
+                        name = 'MrDino'
+                    }
+                }
+                scm {
+                    connection = 'scm:git:https://github.com/YOUR_GITHUB_USERNAME/sacn-for-mc-java.git'
+                    developerConnection = 'scm:git:ssh://git@github.com/YOUR_GITHUB_USERNAME/sacn-for-mc-java.git'
+                    url = 'https://github.com/YOUR_GITHUB_USERNAME/sacn-for-mc-java'
+                }
+            }
+        }
+    }
+}
