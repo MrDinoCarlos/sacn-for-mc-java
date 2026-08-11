@@ -2,6 +2,7 @@
 
 ![Java 17](https://img.shields.io/badge/Java-17-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+![CI](https://github.com/MrDinoCarlos/sacn-for-mc-java/actions/workflows/ci.yml/badge.svg)
 
 A small, dependency-free Java 17 library for receiving and parsing sACN / ANSI E1.31 DMX data packets.
 
@@ -24,15 +25,15 @@ After this repository is published on GitHub and tagged, it can be consumed thro
 
 ```gradle
 repositories {
-    maven { url = uri("https://jitpack.io") }
+    maven { url "https://jitpack.io" }
 }
 
 dependencies {
-    implementation "com.github.YOUR_GITHUB_USERNAME:sacn-for-mc-java:0.1.0"
+    implementation "com.github.MrDinoCarlos:sacn-for-mc-java:v0.1.0"
 }
 ```
 
-Replace `YOUR_GITHUB_USERNAME` with the GitHub account or organization that owns the repository.
+This assumes the GitHub release/tag is named `v0.1.0`.
 
 ### Local Maven
 
@@ -41,6 +42,10 @@ Replace `YOUR_GITHUB_USERNAME` with the GitHub account or organization that owns
 ```
 
 ```gradle
+repositories {
+    mavenLocal()
+}
+
 dependencies {
     implementation "es.mrdino:sacn-for-mc-java:0.1.0"
 }
